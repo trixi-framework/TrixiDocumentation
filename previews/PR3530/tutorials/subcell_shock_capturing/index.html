@@ -177,11 +177,11 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────
  Simulation running &#39;CompressibleEulerEquations2D&#39; with DGSEM(polydeg=3)
 ────────────────────────────────────────────────────────────────────────────────────────────────────
- #timesteps:                  0                run time:       1.07400000e-06 s
+ #timesteps:                  0                run time:       9.69000000e-07 s
  Δt:             1.00000000e+00                └── GC time:    0.00000000e+00 s (0.000%)
  sim. time:      0.00000000e+00 (0.000%)       time/DOF/RHS:          NaN s
                                                PID:                   Inf s
- #DOFs per field:         16384                alloc&#39;d memory:       1374.067 MiB
+ #DOFs per field:         16384                alloc&#39;d memory:       1745.139 MiB
  #elements:                1024                device memory:           0.000 MiB
 
  Variable:       rho              rho_v1           rho_v2           rho_e_total
@@ -190,20 +190,20 @@
  ∑∂S/∂U ⋅ Uₜ :  -6.22526192e+02
 ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-#timesteps:    100 │ Δt: 2.8994e-03 │ sim. time: 2.9348e-01 (14.674%)  │ run time: 1.3796e+00 s
-#timesteps:    200 │ Δt: 3.2422e-03 │ sim. time: 6.0015e-01 (30.008%)  │ run time: 2.2839e+00 s
-#timesteps:    300 │ Δt: 3.8214e-03 │ sim. time: 9.5440e-01 (47.720%)  │ run time: 3.2101e+00 s
-#timesteps:    400 │ Δt: 4.3987e-03 │ sim. time: 1.3655e+00 (68.276%)  │ run time: 4.1564e+00 s
-#timesteps:    500 │ Δt: 5.0255e-03 │ sim. time: 1.8368e+00 (91.842%)  │ run time: 5.1140e+00 s
+#timesteps:    100 │ Δt: 2.8994e-03 │ sim. time: 2.9348e-01 (14.674%)  │ run time: 9.9228e-01 s
+#timesteps:    200 │ Δt: 3.2422e-03 │ sim. time: 6.0015e-01 (30.008%)  │ run time: 1.7340e+00 s
+#timesteps:    300 │ Δt: 3.8214e-03 │ sim. time: 9.5440e-01 (47.720%)  │ run time: 2.4670e+00 s
+#timesteps:    400 │ Δt: 4.3987e-03 │ sim. time: 1.3655e+00 (68.276%)  │ run time: 3.1612e+00 s
+#timesteps:    500 │ Δt: 5.0255e-03 │ sim. time: 1.8368e+00 (91.842%)  │ run time: 3.8643e+00 s
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────
  Simulation running &#39;CompressibleEulerEquations2D&#39; with DGSEM(polydeg=3)
 ────────────────────────────────────────────────────────────────────────────────────────────────────
- #timesteps:                533                run time:       5.44104091e+00 s
+ #timesteps:                533                run time:       4.10597240e+00 s
  Δt:             2.09505391e-04                └── GC time:    0.00000000e+00 s (0.000%)
- sim. time:      2.00000000e+00 (100.000%)     time/DOF/RHS:   1.44594358e-07 s
-                                               PID:            2.07346732e-07 s
- #DOFs per field:         16384                alloc&#39;d memory:       1401.982 MiB
+ sim. time:      2.00000000e+00 (100.000%)     time/DOF/RHS:   1.10539085e-07 s
+                                               PID:            1.56452064e-07 s
+ #DOFs per field:         16384                alloc&#39;d memory:       1773.053 MiB
  #elements:                1024                device memory:           0.000 MiB
 
  Variable:       rho              rho_v1           rho_v2           rho_e_total
@@ -220,50 +220,50 @@ Trixi.jl simulation finished.  Final time: 2.0  Time steps: 533 (accepted), 533 
 ────────────────────────────────────────────────────────────────────────────────────────────
 <span class="sgr1">                                                  Time                   Allocations        </span>
                                          ──────────────────────    ────────────────────────
-           Tot / % measured:                 5.45s / 100.0%            47.0MiB / 100.0%
+           Tot / % measured:                 4.11s / 100.0%            47.0MiB / 100.0%
  ──────────────────────────────────────  ──────────────────────    ────────────────────────
  Section                         ncalls    time    %tot     avg      alloc    %tot      avg
 ────────────────────────────────────────────────────────────────────────────────────────────
- main loop                            1   4.96s   90.9%   4.96s    20.3MiB   43.2%  20.3MiB
- ├─ rhs_hyperbolic!               1.60k   3.79s   69.5%  2.37ms    4.05KiB    0.0%    2.59B
- │  ├─ volume integral            1.60k   3.47s   63.7%  2.17ms          ∅       ∅        ∅
- │  ├─ interface flux             1.60k   140ms    2.6%  87.6μs          ∅       ∅        ∅
- │  ├─ prolong2interfaces         1.60k  59.0ms    1.1%  36.9μs          ∅       ∅        ∅
- │  ├─ surface integral           1.60k  51.5ms    0.9%  32.2μs          ∅       ∅        ∅
- │  ├─ reset ∂u/∂t                1.60k  35.6ms    0.7%  22.3μs          ∅       ∅        ∅
- │  ├─ Jacobian                   1.60k  20.1ms    0.4%  12.6μs          ∅       ∅        ∅
- │  ├─ ~rhs_hyperbolic!~          1.60k  5.50ms    0.1%  3.44μs    4.05KiB    0.0%    2.59B
- │  ├─ prolong2mortars            1.60k   593μs    0.0%   371ns          ∅       ∅        ∅
- │  ├─ prolong2boundaries         1.60k   373μs    0.0%   233ns          ∅       ∅        ∅
- │  ├─ mortar flux                1.60k   285μs    0.0%   178ns          ∅       ∅        ∅
- │  ├─ boundary flux              1.60k  56.3μs    0.0%  35.2ns          ∅       ∅        ∅
- │  └─ source terms               1.60k  55.3μs    0.0%  34.6ns          ∅       ∅        ∅
- ├─ a posteriori limiter          1.60k   1.02s   18.7%   637μs     213KiB    0.4%     136B
- │  ├─ blending factors           1.60k   676ms   12.4%   423μs     213KiB    0.4%     136B
- │  │  ├─ local twosided          1.60k   663ms   12.2%   415μs     212KiB    0.4%     136B
- │  │  ├─ reset alpha             1.60k  12.2ms    0.2%  7.66μs          ∅       ∅        ∅
- │  │  └─ ~blending factors~      1.60k  1.15ms    0.0%   722ns       432B    0.0%    0.27B
- │  └─ ~a posteriori limiter~     1.60k   341ms    6.3%   214μs       256B    0.0%    0.16B
- ├─ ~main loop~                       1  91.0ms    1.7%  91.0ms       608B    0.0%     608B
- └─ Step-Callbacks                  533  61.8ms    1.1%   116μs    20.1MiB   42.7%  38.6KiB
-    ├─ calculate dt                 533  50.0ms    0.9%  93.9μs          ∅       ∅        ∅
-    ├─ analyze solution               1  8.47ms    0.2%  8.47ms    16.3MiB   34.6%  16.3MiB
-    ├─ I/O                            1  1.79ms    0.0%  1.79ms    1.51MiB    3.2%  1.51MiB
-    │  ├─ save solution               1  1.78ms    0.0%  1.78ms    1.51MiB    3.2%  1.51MiB
-    │  ├─ ~I/O~                       1  5.70μs    0.0%  5.70μs    1.31KiB    0.0%  1.31KiB
-    │  ├─ get node variables          1  5.03μs    0.0%  5.03μs          ∅       ∅        ∅
-    │  ├─ get element variables       1   273ns    0.0%   273ns          ∅       ∅        ∅
-    │  └─ save mesh                   1   131ns    0.0%   131ns          ∅       ∅        ∅
-    └─ ~Step-Callbacks~             533  1.53ms    0.0%  2.88μs    2.30MiB    4.9%  4.42KiB
- I/O                                  2   484ms    8.9%   242ms    10.3MiB   22.0%  5.16MiB
- ├─ ~I/O~                             2   419ms    7.7%   209ms    6.80MiB   14.5%  3.40MiB
- ├─ save solution                     1  65.6ms    1.2%  65.6ms    3.53MiB    7.5%  3.53MiB
- ├─ get node variables                1  8.42μs    0.0%  8.42μs          ∅       ∅        ∅
- ├─ get element variables             1   940ns    0.0%   940ns          ∅       ∅        ∅
- └─ save mesh                         1   309ns    0.0%   309ns          ∅       ∅        ∅
- analyze solution                     1  8.96ms    0.2%  8.96ms    16.4MiB   34.9%  16.4MiB
- calculate dt                         1   108μs    0.0%   108μs          ∅       ∅        ∅
-────────────────────────────────────────────────────────────────────────────────────────────</code></pre><h2 id="Visualization"><a class="docs-heading-anchor" href="#Visualization">Visualization</a><a id="Visualization-1"></a><a class="docs-heading-anchor-permalink" href="#Visualization" title="Permalink"></a></h2><p>As for a standard simulation in Trixi.jl, it is possible to visualize the solution using the <code>plot</code> routine from Plots.jl.</p><pre id="c-90d24c06"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Plots</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">plot</span>(sol)</span></span></code></pre><img src="d75b6214.svg" alt="Example block output"/><p>To get an additional look at the amount of limiting that is used, you can use the visualization approach using the <a href="../../reference-trixi/#Trixi.SaveSolutionCallback"><code>SaveSolutionCallback</code></a> by passing <code>(:limiting_coefficient,)</code> as <code>extra_node_variables</code>, <a href="https://github.com/trixi-framework/Trixi2Vtk.jl"><code>Trixi2Vtk</code></a> and <a href="https://www.paraview.org/download/">ParaView</a>. More details about this procedure can be found in the <a href="../../visualization/#visualization">visualization documentation</a>.</p><p>With that implementation and the standard procedure used for Trixi2Vtk you get the following dropdown menu in ParaView.</p><p><img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/70d15f6a-059b-4349-8291-68d9ab3af43e" alt="ParaView_Dropdownmenu"/></p><p>The resulting visualization of the density and the limiting parameter then looks like this. <img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/e5808bed-c8ab-43bf-af7a-050fe43dd630" alt="blast_wave_paraview"/></p><p>You can see that the limiting coefficient does not lie in the interval [0,1] because Trixi2Vtk interpolates all quantities to regular nodes by default. You can disable this functionality with <code>reinterpolate=false</code> within the call of <code>trixi2vtk(...)</code> and get the following visualization. <img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/39274f18-0064-469c-b4da-bac4b843e116" alt="blast_wave_paraview_reinterpolate=false"/></p><h2 id="subcell_bounds_check"><a class="docs-heading-anchor" href="#subcell_bounds_check">Bounds checking</a><a id="subcell_bounds_check-1"></a><a class="docs-heading-anchor-permalink" href="#subcell_bounds_check" title="Permalink"></a></h2><p>Subcell limiting is based on the fulfillment of target bounds - either global or local. Although the implementation works and has been thoroughly tested, there are some cases where these bounds are not met. For instance, the deviations could be in machine precision, which is not problematic. Larger deviations can be cause by too large time-step sizes (which can be easily fixed by reducing the CFL number), specific boundary conditions or source terms. Insufficient parameters for the Newton-bisection algorithm can also be a reason when limiting non-linear variables. There are described <a href="#global_bounds">above</a>.</p><p>In many cases, it is reasonable to monitor the bounds deviations. Because of that, Trixi.jl supports a bounds checking routine implemented using the stage callback <a href="../../reference-trixi/#Trixi.BoundsCheckCallback"><code>BoundsCheckCallback</code></a>. It checks all target bounds for fulfillment in every RK stage. If added to the tuple of stage callbacks like</p><pre id="c-de3a37d7"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span>stage_callbacks <span class="julia-keyword">=</span> (<a class="julia-ref" href="../../reference-trixi/#Trixi.SubcellLimiterIDPCorrection"><span class="julia-funcall">SubcellLimiterIDPCorrection</span></a>(), <a class="julia-ref" href="../../reference-trixi/#Trixi.BoundsCheckCallback"><span class="julia-funcall">BoundsCheckCallback</span></a>())</span></span></code></pre><p>and passed to the time integration method, a summary is added to the final console output. For the given example, this summary shows that all bounds are met at all times.</p><pre><code class="nohighlight hljs">────────────────────────────────────────────────────────────────────────────────────────────────────
+ main loop                            1   3.77s   91.7%   3.77s    20.3MiB   43.2%  20.3MiB
+ ├─ rhs_hyperbolic!               1.60k   2.90s   70.4%  1.81ms    4.05KiB    0.0%    2.59B
+ │  ├─ volume integral            1.60k   2.65s   64.3%  1.65ms          ∅       ∅        ∅
+ │  ├─ interface flux             1.60k   107ms    2.6%  67.0μs          ∅       ∅        ∅
+ │  ├─ prolong2interfaces         1.60k  48.4ms    1.2%  30.3μs          ∅       ∅        ∅
+ │  ├─ surface integral           1.60k  42.4ms    1.0%  26.5μs          ∅       ∅        ∅
+ │  ├─ reset ∂u/∂t                1.60k  30.5ms    0.7%  19.0μs          ∅       ∅        ∅
+ │  ├─ Jacobian                   1.60k  14.5ms    0.4%  9.10μs          ∅       ∅        ∅
+ │  ├─ ~rhs_hyperbolic!~          1.60k  5.06ms    0.1%  3.16μs    4.05KiB    0.0%    2.59B
+ │  ├─ prolong2mortars            1.60k   551μs    0.0%   345ns          ∅       ∅        ∅
+ │  ├─ prolong2boundaries         1.60k   376μs    0.0%   235ns          ∅       ∅        ∅
+ │  ├─ mortar flux                1.60k   286μs    0.0%   179ns          ∅       ∅        ∅
+ │  ├─ boundary flux              1.60k  67.4μs    0.0%  42.2ns          ∅       ∅        ∅
+ │  └─ source terms               1.60k  42.9μs    0.0%  26.8ns          ∅       ∅        ∅
+ ├─ a posteriori limiter          1.60k   759ms   18.5%   475μs     213KiB    0.4%     136B
+ │  ├─ blending factors           1.60k   498ms   12.1%   311μs     213KiB    0.4%     136B
+ │  │  ├─ local twosided          1.60k   488ms   11.9%   305μs     212KiB    0.4%     136B
+ │  │  ├─ reset alpha             1.60k  8.47ms    0.2%  5.30μs          ∅       ∅        ∅
+ │  │  └─ ~blending factors~      1.60k   955μs    0.0%   597ns       432B    0.0%    0.27B
+ │  └─ ~a posteriori limiter~     1.60k   262ms    6.4%   164μs       256B    0.0%    0.16B
+ ├─ ~main loop~                       1  69.4ms    1.7%  69.4ms       608B    0.0%     608B
+ └─ Step-Callbacks                  533  47.0ms    1.1%  88.2μs    20.1MiB   42.7%  38.6KiB
+    ├─ calculate dt                 533  37.5ms    0.9%  70.4μs          ∅       ∅        ∅
+    ├─ analyze solution               1  6.55ms    0.2%  6.55ms    16.3MiB   34.6%  16.3MiB
+    ├─ I/O                            1  1.74ms    0.0%  1.74ms    1.51MiB    3.2%  1.51MiB
+    │  ├─ save solution               1  1.73ms    0.0%  1.73ms    1.51MiB    3.2%  1.51MiB
+    │  ├─ get node variables          1  4.68μs    0.0%  4.68μs          ∅       ∅        ∅
+    │  ├─ ~I/O~                       1  4.43μs    0.0%  4.43μs    1.31KiB    0.0%  1.31KiB
+    │  ├─ get element variables       1   485ns    0.0%   485ns          ∅       ∅        ∅
+    │  └─ save mesh                   1   129ns    0.0%   129ns          ∅       ∅        ∅
+    └─ ~Step-Callbacks~             533  1.17ms    0.0%  2.20μs    2.30MiB    4.9%  4.42KiB
+ I/O                                  2   336ms    8.2%   168ms    10.3MiB   22.0%  5.16MiB
+ ├─ ~I/O~                             2   291ms    7.1%   145ms    6.79MiB   14.5%  3.40MiB
+ ├─ save solution                     1  45.4ms    1.1%  45.4ms    3.53MiB    7.5%  3.53MiB
+ ├─ get node variables                1  6.89μs    0.0%  6.89μs          ∅       ∅        ∅
+ ├─ get element variables             1  1.09μs    0.0%  1.09μs          ∅       ∅        ∅
+ └─ save mesh                         1   499ns    0.0%   499ns          ∅       ∅        ∅
+ analyze solution                     1  7.23ms    0.2%  7.23ms    16.4MiB   34.9%  16.4MiB
+ calculate dt                         1   128μs    0.0%   128μs          ∅       ∅        ∅
+────────────────────────────────────────────────────────────────────────────────────────────</code></pre><h2 id="Visualization"><a class="docs-heading-anchor" href="#Visualization">Visualization</a><a id="Visualization-1"></a><a class="docs-heading-anchor-permalink" href="#Visualization" title="Permalink"></a></h2><p>As for a standard simulation in Trixi.jl, it is possible to visualize the solution using the <code>plot</code> routine from Plots.jl.</p><pre id="c-90d24c06"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Plots</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">plot</span>(sol)</span></span></code></pre><img src="abc7a801.svg" alt="Example block output"/><p>To get an additional look at the amount of limiting that is used, you can use the visualization approach using the <a href="../../reference-trixi/#Trixi.SaveSolutionCallback"><code>SaveSolutionCallback</code></a> by passing <code>(:limiting_coefficient,)</code> as <code>extra_node_variables</code>, <a href="https://github.com/trixi-framework/Trixi2Vtk.jl"><code>Trixi2Vtk</code></a> and <a href="https://www.paraview.org/download/">ParaView</a>. More details about this procedure can be found in the <a href="../../visualization/#visualization">visualization documentation</a>.</p><p>With that implementation and the standard procedure used for Trixi2Vtk you get the following dropdown menu in ParaView.</p><p><img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/70d15f6a-059b-4349-8291-68d9ab3af43e" alt="ParaView_Dropdownmenu"/></p><p>The resulting visualization of the density and the limiting parameter then looks like this. <img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/e5808bed-c8ab-43bf-af7a-050fe43dd630" alt="blast_wave_paraview"/></p><p>You can see that the limiting coefficient does not lie in the interval [0,1] because Trixi2Vtk interpolates all quantities to regular nodes by default. You can disable this functionality with <code>reinterpolate=false</code> within the call of <code>trixi2vtk(...)</code> and get the following visualization. <img src="https://github.com/trixi-framework/Trixi.jl/assets/74359358/39274f18-0064-469c-b4da-bac4b843e116" alt="blast_wave_paraview_reinterpolate=false"/></p><h2 id="subcell_bounds_check"><a class="docs-heading-anchor" href="#subcell_bounds_check">Bounds checking</a><a id="subcell_bounds_check-1"></a><a class="docs-heading-anchor-permalink" href="#subcell_bounds_check" title="Permalink"></a></h2><p>Subcell limiting is based on the fulfillment of target bounds - either global or local. Although the implementation works and has been thoroughly tested, there are some cases where these bounds are not met. For instance, the deviations could be in machine precision, which is not problematic. Larger deviations can be cause by too large time-step sizes (which can be easily fixed by reducing the CFL number), specific boundary conditions or source terms. Insufficient parameters for the Newton-bisection algorithm can also be a reason when limiting non-linear variables. There are described <a href="#global_bounds">above</a>.</p><p>In many cases, it is reasonable to monitor the bounds deviations. Because of that, Trixi.jl supports a bounds checking routine implemented using the stage callback <a href="../../reference-trixi/#Trixi.BoundsCheckCallback"><code>BoundsCheckCallback</code></a>. It checks all target bounds for fulfillment in every RK stage. If added to the tuple of stage callbacks like</p><pre id="c-de3a37d7"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span>stage_callbacks <span class="julia-keyword">=</span> (<a class="julia-ref" href="../../reference-trixi/#Trixi.SubcellLimiterIDPCorrection"><span class="julia-funcall">SubcellLimiterIDPCorrection</span></a>(), <a class="julia-ref" href="../../reference-trixi/#Trixi.BoundsCheckCallback"><span class="julia-funcall">BoundsCheckCallback</span></a>())</span></span></code></pre><p>and passed to the time integration method, a summary is added to the final console output. For the given example, this summary shows that all bounds are met at all times.</p><pre><code class="nohighlight hljs">────────────────────────────────────────────────────────────────────────────────────────────────────
 Maximum deviation from bounds:
 ────────────────────────────────────────────────────────────────────────────────────────────────────
 rho:
@@ -275,7 +275,7 @@ rho:
 300, 0.9520853560765293, 0.0, 0.0
 400, 1.3630295622683186, 0.0, 0.0
 500, 1.8344999624013498, 0.0, 0.0
-532, 1.9974179806990118, 0.0, 0.0</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../shock_capturing/">« 5 Shock capturing with flux differencing and stage limiter</a><a class="docs-footer-nextpage" href="../non_periodic_boundaries/">7 Non-periodic boundaries »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 15 December 2026 08:04">Tuesday 15 December 2026</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div><div class="ref-tips" hidden><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicParabolic, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicParabolic</span>, tspan;
+532, 1.9974179806990118, 0.0, 0.0</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../shock_capturing/">« 5 Shock capturing with flux differencing and stage limiter</a><a class="docs-footer-nextpage" href="../non_periodic_boundaries/">7 Non-periodic boundaries »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 15 December 2026 16:23">Tuesday 15 December 2026</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div><div class="ref-tips" hidden><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicParabolic, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicParabolic</span>, tspan;
                jac_prototype_parabolic<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractMatrix</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>,
                colorvec_parabolic<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractVector</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>)</code><p class="ref-tip-brief">Wrap the semidiscretization semi as a split ODE problem in the time interval tspan that can be passed to solve from the SciML ecosystem.</p></div><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicSplit, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicSplit</span>, tspan)</code><p class="ref-tip-brief">Wrap the semidiscretization semi as a split ODE problem in the time interval tspan that can be passed to solve from the SciML ecosystem.</p></div><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{Trixi.AbstractSemidiscretization, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">AbstractSemidiscretization</span>, tspan;
                jac_prototype<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractMatrix</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>,
