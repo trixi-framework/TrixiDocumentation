@@ -84,64 +84,64 @@
 ───────────────────────────────────────────────────────────────────────────────────────────
 <span class="sgr1">                                                 Time                   Allocations        </span>
                                         ──────────────────────    ────────────────────────
-           Tot / % measured:                81.2ms / 93.9%             112KiB / 8.5%
+           Tot / % measured:                103ms / 93.7%              112KiB / 8.5%
  ─────────────────────────────────────  ──────────────────────    ────────────────────────
  Section                        ncalls    time    %tot     avg      alloc    %tot      avg
 ───────────────────────────────────────────────────────────────────────────────────────────
- parabolic rhs!                  1.20k  55.2ms   72.4%  46.0μs    6.84KiB   72.3%    5.84B
- ├─ calculate gradient           1.20k  27.9ms   36.6%  23.3μs    2.45KiB   25.9%    2.09B
- │  ├─ volume integral           1.20k  13.7ms   18.0%  11.4μs          ∅       ∅        ∅
- │  ├─ Jacobian                  1.20k  5.65ms    7.4%  4.70μs          ∅       ∅        ∅
- │  ├─ surface integral          1.20k  3.20ms    4.2%  2.66μs          ∅       ∅        ∅
- │  ├─ interface flux            1.20k  2.63ms    3.4%  2.19μs          ∅       ∅        ∅
- │  ├─ prolong2interfaces        1.20k  1.39ms    1.8%  1.16μs          ∅       ∅        ∅
- │  ├─ ~calculate gradient~      1.20k   858μs    1.1%   715ns    2.45KiB   25.9%    2.09B
- │  ├─ prolong2boundaries        1.20k   222μs    0.3%   185ns          ∅       ∅        ∅
- │  ├─ boundary flux             1.20k   159μs    0.2%   133ns          ∅       ∅        ∅
- │  ├─ prolong2mortars           1.20k  60.7μs    0.1%  50.6ns          ∅       ∅        ∅
- │  └─ mortar flux               1.20k  47.3μs    0.1%  39.4ns          ∅       ∅        ∅
- ├─ volume integral              1.20k  13.6ms   17.8%  11.3μs          ∅       ∅        ∅
- ├─ calculate parabolic fluxes   1.20k  4.43ms    5.8%  3.69μs          ∅       ∅        ∅
- ├─ interface flux               1.20k  2.61ms    3.4%  2.18μs          ∅       ∅        ∅
- ├─ prolong2interfaces           1.20k  1.70ms    2.2%  1.41μs          ∅       ∅        ∅
- ├─ surface integral             1.20k  1.62ms    2.1%  1.35μs          ∅       ∅        ∅
- ├─ ~parabolic rhs!~             1.20k  1.23ms    1.6%  1.03μs    4.39KiB   46.4%    3.75B
- ├─ transform variables          1.20k  1.08ms    1.4%   903ns          ∅       ∅        ∅
- ├─ Jacobian                     1.20k   407μs    0.5%   339ns          ∅       ∅        ∅
- ├─ boundary flux                1.20k   294μs    0.4%   245ns          ∅       ∅        ∅
- ├─ prolong2boundaries           1.20k   206μs    0.3%   172ns          ∅       ∅        ∅
- ├─ prolong2mortars              1.20k  62.4μs    0.1%  52.0ns          ∅       ∅        ∅
- ├─ mortar flux                  1.20k  47.1μs    0.1%  39.3ns          ∅       ∅        ∅
- └─ source terms parabolic       1.20k  24.8μs    0.0%  20.7ns          ∅       ∅        ∅
- rhs_hyperbolic!                 1.20k  21.0ms   27.6%  17.5μs    2.62KiB   27.7%    2.24B
- ├─ volume integral              1.20k  13.5ms   17.7%  11.3μs          ∅       ∅        ∅
- ├─ interface flux               1.20k  2.46ms    3.2%  2.05μs          ∅       ∅        ∅
- ├─ surface integral             1.20k  1.63ms    2.1%  1.36μs          ∅       ∅        ∅
- ├─ prolong2interfaces           1.20k  1.28ms    1.7%  1.07μs          ∅       ∅        ∅
- ├─ ~rhs_hyperbolic!~            1.20k   897μs    1.2%   747ns    2.62KiB   27.7%    2.24B
- ├─ boundary flux                1.20k   464μs    0.6%   386ns          ∅       ∅        ∅
- ├─ Jacobian                     1.20k   431μs    0.6%   360ns          ∅       ∅        ∅
- ├─ prolong2boundaries           1.20k   191μs    0.3%   159ns          ∅       ∅        ∅
- ├─ prolong2mortars              1.20k  57.4μs    0.1%  47.9ns          ∅       ∅        ∅
- ├─ mortar flux                  1.20k  53.0μs    0.1%  44.2ns          ∅       ∅        ∅
- └─ source terms                 1.20k  26.0μs    0.0%  21.7ns          ∅       ∅        ∅
-───────────────────────────────────────────────────────────────────────────────────────────</code></pre><p>We can now visualize the solution, which develops a boundary layer at the outflow boundaries.</p><pre id="c-90d24c06"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Plots</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">plot</span>(sol)</span></span></code></pre><img src="f13c80b9.svg" alt="Example block output"/><h2 id="Package-versions"><a class="docs-heading-anchor" href="#Package-versions">Package versions</a><a id="Package-versions-1"></a><a class="docs-heading-anchor-permalink" href="#Package-versions" title="Permalink"></a></h2><p>These results were obtained using the following versions.</p><pre id="c-100d135b"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> InteractiveUtils</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">versioninfo</span>()</span><span class="line"><span class="line-num" aria-hidden="true"></span></span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Pkg</span><span class="line"><span class="line-num" aria-hidden="true"></span>Pkg<span class="julia-operator">.</span><span class="julia-funcall">status</span>([<span class="julia-string">&quot;</span><span class="julia-string">Trixi</span><span class="julia-string">&quot;</span>, <span class="julia-string">&quot;</span><span class="julia-string">OrdinaryDiffEqLowStorageRK</span><span class="julia-string">&quot;</span>, <span class="julia-string">&quot;</span><span class="julia-string">Plots</span><span class="julia-string">&quot;</span>],</span><span class="line"><span class="line-num" aria-hidden="true"></span>           mode <span class="julia-keyword">=</span> PKGMODE_MANIFEST)</span></span></code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.10.14
+ parabolic rhs!                  1.20k  67.6ms   70.3%  56.3μs    6.84KiB   72.3%    5.84B
+ ├─ calculate gradient           1.20k  32.9ms   34.2%  27.4μs    2.45KiB   25.9%    2.09B
+ │  ├─ volume integral           1.20k  22.6ms   23.5%  18.8μs          ∅       ∅        ∅
+ │  ├─ surface integral          1.20k  2.68ms    2.8%  2.24μs          ∅       ∅        ∅
+ │  ├─ interface flux            1.20k  2.55ms    2.7%  2.13μs          ∅       ∅        ∅
+ │  ├─ prolong2interfaces        1.20k  2.14ms    2.2%  1.78μs          ∅       ∅        ∅
+ │  ├─ ~calculate gradient~      1.20k  1.13ms    1.2%   939ns    2.45KiB   25.9%    2.09B
+ │  ├─ Jacobian                  1.20k  1.05ms    1.1%   875ns          ∅       ∅        ∅
+ │  ├─ prolong2boundaries        1.20k   339μs    0.4%   282ns          ∅       ∅        ∅
+ │  ├─ boundary flux             1.20k   227μs    0.2%   189ns          ∅       ∅        ∅
+ │  ├─ prolong2mortars           1.20k   117μs    0.1%  97.2ns          ∅       ∅        ∅
+ │  └─ mortar flux               1.20k  71.3μs    0.1%  59.5ns          ∅       ∅        ∅
+ ├─ volume integral              1.20k  18.9ms   19.7%  15.8μs          ∅       ∅        ∅
+ ├─ calculate parabolic fluxes   1.20k  3.83ms    4.0%  3.20μs          ∅       ∅        ∅
+ ├─ surface integral             1.20k  2.54ms    2.6%  2.12μs          ∅       ∅        ∅
+ ├─ interface flux               1.20k  2.41ms    2.5%  2.01μs          ∅       ∅        ∅
+ ├─ prolong2interfaces           1.20k  2.03ms    2.1%  1.69μs          ∅       ∅        ∅
+ ├─ ~parabolic rhs!~             1.20k  1.66ms    1.7%  1.38μs    4.39KiB   46.4%    3.75B
+ ├─ transform variables          1.20k  1.63ms    1.7%  1.36μs          ∅       ∅        ∅
+ ├─ boundary flux                1.20k   590μs    0.6%   492ns          ∅       ∅        ∅
+ ├─ Jacobian                     1.20k   505μs    0.5%   421ns          ∅       ∅        ∅
+ ├─ prolong2boundaries           1.20k   346μs    0.4%   289ns          ∅       ∅        ∅
+ ├─ prolong2mortars              1.20k  99.1μs    0.1%  82.6ns          ∅       ∅        ∅
+ ├─ mortar flux                  1.20k  70.0μs    0.1%  58.3ns          ∅       ∅        ∅
+ └─ source terms parabolic       1.20k  34.7μs    0.0%  28.9ns          ∅       ∅        ∅
+ rhs_hyperbolic!                 1.20k  28.5ms   29.7%  23.8μs    2.62KiB   27.7%    2.24B
+ ├─ volume integral              1.20k  18.1ms   18.8%  15.1μs          ∅       ∅        ∅
+ ├─ interface flux               1.20k  3.12ms    3.3%  2.60μs          ∅       ∅        ∅
+ ├─ surface integral             1.20k  2.48ms    2.6%  2.07μs          ∅       ∅        ∅
+ ├─ prolong2interfaces           1.20k  2.05ms    2.1%  1.71μs          ∅       ∅        ∅
+ ├─ ~rhs_hyperbolic!~            1.20k  1.23ms    1.3%  1.02μs    2.62KiB   27.7%    2.24B
+ ├─ boundary flux                1.20k   638μs    0.7%   532ns          ∅       ∅        ∅
+ ├─ Jacobian                     1.20k   502μs    0.5%   418ns          ∅       ∅        ∅
+ ├─ prolong2boundaries           1.20k   233μs    0.2%   194ns          ∅       ∅        ∅
+ ├─ prolong2mortars              1.20k  71.4μs    0.1%  59.5ns          ∅       ∅        ∅
+ ├─ mortar flux                  1.20k  69.7μs    0.1%  58.1ns          ∅       ∅        ∅
+ └─ source terms                 1.20k  35.0μs    0.0%  29.2ns          ∅       ∅        ∅
+───────────────────────────────────────────────────────────────────────────────────────────</code></pre><p>We can now visualize the solution, which develops a boundary layer at the outflow boundaries.</p><pre id="c-90d24c06"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Plots</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">plot</span>(sol)</span></span></code></pre><img src="09d51e49.svg" alt="Example block output"/><h2 id="Package-versions"><a class="docs-heading-anchor" href="#Package-versions">Package versions</a><a id="Package-versions-1"></a><a class="docs-heading-anchor-permalink" href="#Package-versions" title="Permalink"></a></h2><p>These results were obtained using the following versions.</p><pre id="c-100d135b"><code class="nohighlight hljs line-numbers"><span class="code-lines"><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> InteractiveUtils</span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-funcall">versioninfo</span>()</span><span class="line"><span class="line-num" aria-hidden="true"></span></span><span class="line"><span class="line-num" aria-hidden="true"></span><span class="julia-keyword">using</span> Pkg</span><span class="line"><span class="line-num" aria-hidden="true"></span>Pkg<span class="julia-operator">.</span><span class="julia-funcall">status</span>([<span class="julia-string">&quot;</span><span class="julia-string">Trixi</span><span class="julia-string">&quot;</span>, <span class="julia-string">&quot;</span><span class="julia-string">OrdinaryDiffEqLowStorageRK</span><span class="julia-string">&quot;</span>, <span class="julia-string">&quot;</span><span class="julia-string">Plots</span><span class="julia-string">&quot;</span>],</span><span class="line"><span class="line-num" aria-hidden="true"></span>           mode <span class="julia-keyword">=</span> PKGMODE_MANIFEST)</span></span></code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.10.14
 Commit 86ef4a7b91d (2026-11-20 19:17 UTC)
 Build Info:
   Official https://julialang.org/ release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C
+  CPU: 4 × AMD EPYC 7763 64-Core Processor
   WORD_SIZE: 64
   LIBM: libopenlibm
-  LLVM: libLLVM-15.0.7 (ORCJIT, icelake-client)
+  LLVM: libLLVM-15.0.7 (ORCJIT, znver3)
 Threads: 1 default, 0 interactive, 1 GC (on 4 virtual cores)
 Environment:
   JULIA_PKG_SERVER_REGISTRY_PREFERENCE = eager
 <span class="sgr32"><span class="sgr1">Status</span></span> `~/work/Trixi.jl/Trixi.jl/docs/Manifest.toml`
   <span class="sgr90">[b0944070] </span>OrdinaryDiffEqLowStorageRK v3.4.3
   <span class="sgr90">[91a5bcdd] </span>Plots v1.41.11
-  <span class="sgr90">[a7f1ee26] </span>Trixi v0.18.16-DEV `~/work/Trixi.jl/Trixi.jl`</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../adding_nonconservative_equation/">« 12 Adding a non-conservative equation</a><a class="docs-footer-nextpage" href="../adding_new_parabolic_terms/">14 Adding new parabolic terms »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Sunday 27 December 2026 00:31">Sunday 27 December 2026</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div><div class="ref-tips" hidden><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicParabolic, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicParabolic</span>, tspan;
+  <span class="sgr90">[a7f1ee26] </span>Trixi v0.18.17-DEV `~/work/Trixi.jl/Trixi.jl`</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../adding_nonconservative_equation/">« 12 Adding a non-conservative equation</a><a class="docs-footer-nextpage" href="../adding_new_parabolic_terms/">14 Adding new parabolic terms »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 08:17">Tuesday 29 December 2026</span>. Using Julia version 1.10.14.</p></section><footer class="modal-card-foot"></footer></div></div></div><div class="ref-tips" hidden><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicParabolic, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicParabolic</span>, tspan;
                jac_prototype_parabolic<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractMatrix</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>,
                colorvec_parabolic<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractVector</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>)</code><p class="ref-tip-brief">Wrap the semidiscretization semi as a split ODE problem in the time interval tspan that can be passed to solve from the SciML ecosystem.</p></div><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{SemidiscretizationHyperbolicSplit, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">SemidiscretizationHyperbolicSplit</span>, tspan)</code><p class="ref-tip-brief">Wrap the semidiscretization semi as a split ODE problem in the time interval tspan that can be passed to solve from the SciML ecosystem.</p></div><div class="ref-tip" data-for="../../reference-trixi/#SummationByPartsOperators.semidiscretize-Tuple{Trixi.AbstractSemidiscretization, Any}"><code class="ref-tip-sig nohighlight"><span class="julia-funcall">semidiscretize</span>(semi<span class="julia-operator">::</span><span class="julia-type">AbstractSemidiscretization</span>, tspan;
                jac_prototype<span class="julia-operator">::</span><span class="julia-type">Union</span>{<span class="julia-type">AbstractMatrix</span>, <span class="julia-type">Nothing</span>} <span class="julia-keyword">=</span> <span class="julia-symbol">nothing</span>,
